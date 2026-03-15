@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="section">
+        <div class="section-header">
+          <h2>General</h2>
+          <p class="section-desc">Control extension behavior</p>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="item-name">Enable Stanna</div>
+            <div class="item-url">Global toggle for PII checking</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="setting-enabled" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="item-name">Built-in Patterns</div>
+            <div class="item-url">Check for emails, phones, SSNs, etc.</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="setting-builtin" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2>Protected Sites</h2>
+          <p class="section-desc">Choose where Stanna monitors your input</p>
+        </div>
+        <div class="input-group">
+          <input
+            type="text"
+            id="site-input"
+            placeholder="Website URL (e.g. chatgpt.com)"
+          />
+          <input
+            type="text"
+            id="site-name-input"
+            placeholder="Name"
+            style="max-width: 150px"
+          />
+          <button class="btn-primary" id="add-site-btn">Add Site</button>
+        </div>
+        <div class="list" id="site-list"></div>
+        <div style="margin-top: 16px">
+          <button class="btn-secondary btn-small" id="reset-sites-btn">
+            Reset to Defaults
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2>Keywords</h2>
+          <p class="section-desc">Specific words that trigger warnings</p>
+        </div>
+        <div class="input-group">
+          <input
+            type="text"
+            id="keyword-input"
+            placeholder="Add custom keyword..."
+          />
+          <button class="btn-primary" id="add-keyword-btn">Add</button>
+        </div>
+        <div id="keyword-list" class="chip-list"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2>Placeholders</h2>
+          <p class="section-desc">Values used for replacement</p>
+        </div>
+        <div class="grid" id="placeholder-grid"></div>
+        <div style="margin-top: 20px; text-align: right">
+          <button class="btn-primary" id="save-placeholders-btn">
+            Save Placeholders
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2>Custom Patterns</h2>
+          <p class="section-desc">Use Regex for advanced matching</p>
+        </div>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+          "
+        >
+          <div class="input-group">
+            <input type="text" id="pattern-name" placeholder="Pattern Name" />
+            <input
+              type="text"
+              id="pattern-regex"
+              placeholder="Regex (e.g. \b[0-9]{10}\b)"
+            />
+          </div>
+          <div class="input-group">
+            <input type="text" id="pattern-label" placeholder="Display Label" />
+            <input
+              type="text"
+              id="pattern-placeholder"
+              placeholder="Replacement"
+            />
+            <button class="btn-primary" id="add-pattern-btn">
+              Add Pattern
+            </button>
+          </div>
+        </div>
+        <div class="list" id="pattern-list"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2>Backup</h2>
+          <p class="section-desc">Save or restore your configuration</p>
+        </div>
+        <div style="display: flex; gap: 12px">
+          <button class="btn-secondary" id="export-btn">Export</button>
+          <button class="btn-secondary" id="import-btn">Import</button>
+          <input
+            type="file"
+            id="import-file"
+            accept=".json"
+            style="display: none"
+          />
+          <button class="btn-danger" id="clear-btn" style="margin-left: auto">
+            Clear All
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="storage.js"></script>
+    <script src="settings.js"></script>
+  </body>
+</html>

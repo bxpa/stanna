@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup-page">
+    <h2>Stanna</h2>
+    <div class="status" id="status">Checking...</div>
+    
+    <div class="current-site" id="current-site-container" style="display: none">
+      <span class="current-site-url" id="current-site-url"></span>
+      <button class="btn btn-success" id="add-current-site-btn">+ Add Site</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value" id="site-count">0</div>
+        <div class="stat-label">Sites</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="keyword-count">0</div>
+        <div class="stat-label">Words</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="pattern-count">0</div>
+        <div class="stat-label">Regex</div>
+      </div>
+    </div>
+
+    <div id="keyword-tags-container" class="keyword-tags"></div>
+
+    <div class="quick-add">
+      <div class="quick-add-row">
+        <input type="text" id="quick-keyword" placeholder="Quick add keyword..." />
+        <button class="btn btn-primary" id="add-btn">Add</button>
+      </div>
+    </div>
+
+    <button class="btn btn-secondary btn-block" id="open-settings">
+      Full Settings
+    </button>
+
+    <div class="footer">Local privacy • No data sent externally</div>
+
+    <div id="toast"></div>
+
+    <script src="storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
